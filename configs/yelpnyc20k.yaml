@@ -1,0 +1,42 @@
+dataset: yelpnyc20k
+data_dir: data/yelpnyc20k
+backbone: bert-base-uncased
+
+max_length: 170
+batch_size: 64
+epochs: 50
+early_stopping_patience: 5
+
+learning_rate: 5.0e-5
+weight_decay: 5.0e-5
+optimizer: adam
+
+lambda_judge: 0.5
+lambda_use: 1.0
+lambda_align: 0.05
+
+alignment:
+  objective: quality_supervised
+  temperature: 0.1
+  pooling: mean
+  target: expert
+  quality_source: predicted
+  quality_threshold: 0.3
+  class_balance: dataset
+  projection_dim: 128
+  warmup_epochs: 3
+
+class_weight:
+  mode: auto
+  scale: 0.25
+
+checkpoint_metric: pr_auc
+threshold_metric: macro_f1
+threshold_min: 0.05
+threshold_max: 0.95
+threshold_step: 0.01
+
+split_seed: 3759
+subset_seed: 20260630
+training_seed: 3759
+output_dir: outputs/yelpnyc20k

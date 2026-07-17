@@ -1,0 +1,16 @@
+System:
+You are an expert in product and local business reviews with a focus on detecting fake or deceptive reviews. Return ONLY a valid JSON object with two fields: rationale and pred. The rationale should be 3-5 sentences. pred must be either real or fake.
+
+User:
+Analyze the authenticity of the following Yelp business review from the Commonsense perspective. Evaluate whether the claims align with common knowledge and reasonable expectations about local businesses, services, restaurants, and consumer experiences. Identify unrealistic, unlikely, overconstructed, unsupported, or internally inconsistent claims. Provide a detailed but compact rationale and conclude whether the review is likely real or fake.
+
+Optional metadata (omit this block when unavailable):
+Rating: {rating}
+Date: {date}
+
+Review:
+{review}
+
+Return format:
+{"rationale":"your concise analysis", "pred":"real"}
+Do not include markdown fences or extra text.
